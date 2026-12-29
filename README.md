@@ -22,7 +22,7 @@ Le même EFI marche avec la carte Wi-Fi **Intel d'origine (8265)** comme avec un
 | Élément | Détail |
 |---|---|
 | Modèle | Dell Latitude 7490, BIOS **1.42.0** |
-| Processeur / graphique | Intel Core 8ᵉ génération (Kaby Lake R), Intel UHD 620 |
+| Processeur / graphique | Intel Core **7ᵉ génération** (Kaby Lake), Intel HD Graphics 620. *Les 7490 en 8ᵉ génération (Kaby Lake R, UHD 620) utilisent la même plateforme et devraient marcher avec le même EFI, mais n'ont pas été testés.* |
 | Disque | SSD M.2 SATA (Micron 1100 256 Go) |
 | Wi-Fi / Bluetooth | Intel 8265 d'origine **ou** Dell DW1560 (BCM94352Z) |
 | Modèle de Mac imité | **MacBookPro16,1** (compatible Sonoma, Sequoia et Tahoe) |
