@@ -75,7 +75,7 @@ Le même EFI marche avec la carte Wi-Fi **Intel d'origine (8265)** comme avec un
 - `Kernel > Block` : `com.apple.iokit.IOSkywalkFamily` (MinKernel 23.0.0), pour charger l'ancienne version fournie dans l'EFI, comme le fait OpenCore Legacy Patcher.
 - **Pas besoin de mappage USB** : le BIOS déclare déjà le port Bluetooth (HS07) comme interne.
 
-> **IOSkywalkFamily et IO80211FamilyLegacy sont des fichiers d'Apple.** Ils ne sont pas inclus ici. Récupérez-les dans les *payloads* d'[OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) (ou d'OCLP-Mod) et copiez-les dans `EFI/OC/Kexts`. Sans eux, désactivez leurs deux lignes et le `Kernel > Block` (la DW1560 n'aura alors pas de Wi-Fi sous Sonoma et plus).
+> **IOSkywalkFamily et IO80211FamilyLegacy sont des fichiers d'Apple.** Ils ne sont pas inclus ici, et leurs lignes (ainsi que le `Kernel > Block`) sont **désactivées** dans le `config.plist` publié. Si vous utilisez une DW1560 sous Sonoma ou plus récent, récupérez-les dans les *payloads* d'[OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) (ou d'OCLP-Mod), copiez-les dans `EFI/OC/Kexts`, puis réactivez ces quatre lignes. Avec la carte Intel, rien à faire.
 
 ---
 
@@ -126,7 +126,7 @@ L'EFI contient les pilotes des deux cartes, donc rien à y changer. Il faut seul
 
 ## 🛑 Pièges rencontrés (à lire)
 
-1. **Windows peut abîmer la partition EFI.** Après des plantages répétés de Windows, sa réparation automatique a **supprimé des fichiers d'OpenCore** (`VoodooPS2Keyboard.kext`, `VoodooI2CServices.kext`, `SSDT-BTNV.aml`). Résultat : **tous les macOS et leurs récupérations bloquaient sur la pomme**, alors que la clé USB démarrait. Le script `scripts/Reparer-EFI.command` détecte et remet les fichiers manquants.
+1. **Windows peut abîmer la partition EFI.** Après des plantages répétés de Windows, sa réparation automatique a **supprimé des fichiers d'OpenCore** (`VoodooPS2Keyboard.kext`, `VoodooI2CServices.kext`, `SSDT-BTNV.aml`). Résultat : **tous les macOS et leurs récupérations bloquaient sur la pomme**, alors que la clé USB démarrait. On a même retrouvé `SSDT-BTNV.aml` renommé en `SSDT-B~2.AM0` (nom court FAT) : la trace d'une « réparation » par Windows. Le script `scripts/Reparer-EFI.command` détecte et remet les fichiers manquants.
    - **Gardez toujours une clé USB OpenCore qui marche**, et une copie de votre EFI.
    - Sous Windows : `powercfg /h off` (désactive le démarrage rapide).
 2. **Reset NVRAM** peut effacer l'entrée OpenCore du BIOS. Ajoutez l'argument `--preserve-boot` à `ResetNvramEntry.efi`.
