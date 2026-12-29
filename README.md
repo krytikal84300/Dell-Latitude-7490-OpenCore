@@ -3,7 +3,9 @@
 Multi-boot **macOS Sequoia + Windows 11 Pro** sur un **Dell Latitude 7490**, démarré par **OpenCore 1.0.8** installé sur le disque interne.
 Le même EFI marche avec la carte Wi-Fi **Intel d'origine (8265)** comme avec une **Broadcom DW1560 (BCM94352Z)** : il suffit de changer la carte.
 
-> 🇬🇧 *French guide for a Dell Latitude 7490 Hackintosh (OpenCore 1.0.8, macOS Sequoia, dual boot with Windows 11). The EFI supports both the stock Intel 8265 card (itlwm + HeliPort) and a Broadcom DW1560 (native Wi-Fi + AirDrop after an OCLP-Mod root patch).*
+> 🤖 **Projet mené avec [Claude](https://claude.ai) (Anthropic), via Claude Code.** Claude a été le moteur de ce projet : diagnostics, configuration d'OpenCore, scripts, dépannage (jusqu'à la panne d'EFI causée par Windows) et rédaction de ce guide. Le propriétaire du PC a fait les manipulations, les tests et le montage du matériel.
+
+> 🇬🇧 *French guide for a Dell Latitude 7490 Hackintosh (OpenCore 1.0.8, macOS Sequoia, dual boot with Windows 11). The EFI supports both the stock Intel 8265 card (itlwm + HeliPort) and a Broadcom DW1560 (native Wi-Fi + AirDrop after an OCLP-Mod root patch). Project driven by Claude (Anthropic) through Claude Code: diagnostics, OpenCore configuration, scripts, troubleshooting and this guide; the owner did the hands-on work and testing.*
 
 ---
 
@@ -155,4 +157,8 @@ Les scripts se lancent depuis macOS, avec `bash nom-du-script.command`. Chacun *
 
 ## Crédits
 
-[Acidanthera](https://github.com/acidanthera) (OpenCore, Lilu, VirtualSMC, WhateverGreen, AppleALC, AirportBrcmFixup, BrcmPatchRAM…), [OpenIntelWireless](https://github.com/OpenIntelWireless) (itlwm, HeliPort, IntelBluetoothFirmware), [VoodooI2C](https://github.com/VoodooI2C), [Dortania](https://dortania.github.io) (guides et OpenCore Legacy Patcher), OCLP-Mod.
+**Conception et réalisation :** [Claude](https://claude.ai), l'IA d'[Anthropic](https://www.anthropic.com), via Claude Code, moteur du projet : analyse du matériel, `config.plist`, scripts `.command`, diagnostics et guide.
+**Tests, matériel et mise en pratique :** [krytikal84300](https://github.com/krytikal84300), sur son Latitude 7490.
+
+**Outils et projets libres utilisés :**
+[Acidanthera](https://github.com/acidanthera) (OpenCore, Lilu, VirtualSMC, WhateverGreen, AppleALC, AirportBrcmFixup, BrcmPatchRAM, OcBinaryData…), [OpenIntelWireless](https://github.com/OpenIntelWireless) (itlwm, HeliPort, IntelBluetoothFirmware), [VoodooI2C](https://github.com/VoodooI2C), [Dortania](https://dortania.github.io) (guides et OpenCore Legacy Patcher), OCLP-Mod.
